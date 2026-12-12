@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Keep every MCP server you connect to your AI agents in one local list: stdio, streamable HTTP and SSE servers with their command, arguments, environment and endpoint. Test HTTP endpoints directly from your browser with a JSON-RPC initialize handshake, export a config JSON for Claude Desktop, Cursor or VS Code, and keep the reference docs beside you. All data stays on your device. No servers, no accounts, no telemetry." />
+  <title>MCPDesk — Local-first MCP server configuration workbench for your AI agents</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>MCPDesk</h1>
+        <p class="tagline">Local-first MCP server configuration workbench for your AI agents</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">MCPDesk — Local-first MCP server configuration workbench for your AI agents. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {
+  "name": "MCPDesk",
+  "modules": [
+    "db",
+    "mcpdesk",
+    "pro"
+  ],
+  "primaryTab": "mcpdesk",
+  "modulesCfg": {
+    "db": {
+      "name": "mcpdesk",
+      "version": 1,
+      "stores": [
+        {
+          "name": "servers",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            {
+              "name": "name",
+              "keyPath": "name"
+            },
+            {
+              "name": "transport",
+              "keyPath": "transport"
+            },
+            {
+              "name": "updatedAt",
+              "keyPath": "updatedAt"
+            }
+          ]
+        }
+      ]
+    },
+    "mcpdesk": {
+      "freeServers": 3,
+      "maxServers": 200,
+      "protocolVersion": "2025-06-18"
+    }
+  },
+  "vendorFsrs": false,
+  "vendorPdfjs": false,
+  "buyoutLink": "",
+  "proKey": "mcpdesk",
+  "proPrice": "$19.99",
+  "about": {
+    "name": "MCPDesk",
+    "body": "<p>MCPDesk is a local-first configuration workbench for MCP (Model Context Protocol) servers. Add the servers you connect to your AI agents - stdio, streamable HTTP and SSE - with their command, arguments, environment variables and endpoint, keep the whole list in one place, and export the config JSON your client loads.</p><h3>Browser boundary (important)</h3><p>A web page cannot spawn a local stdio process and cannot proxy tool calls, so MCPDesk v1 does not run any MCP server and does not call any tool for you. It manages the configuration, tests HTTP/SSE endpoints from your browser with a JSON-RPC initialize handshake, and exports the JSON you paste into Claude Desktop, Cursor or VS Code. stdio servers are marked as desktop-client-only.</p><h3>Limits</h3><p>Free plan allows up to 3 MCP server configs (soft limit). Pro removes the limit and adds JSON export and import. There are no other limits.</p><h3>Scope</h3><p>v1 does not include remote execution, does not proxy tool or resource calls, does not store API keys of your agents, does not provide marketplace listings or third-party server verification, is not a native desktop app, and does not connect to an MCP registry or network of servers. Any server listed here is your own configuration, not an official MCP listing.</p>"
+  }
+};</script>
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>
