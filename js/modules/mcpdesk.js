@@ -47,7 +47,7 @@ export function makeMcpdesk(config, ctx) {
     if (transport !== 'stdio' && !url) return { ok: false, error: 'HTTP and SSE servers need an endpoint URL.' };
     const existing = await listServers();
     if (!isPro() && existing.length >= FREE) {
-      return { ok: false, error: 'Server config limit reached (up to ' + FREE + ' in Free). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'Server config limit reached (up to ' + FREE + ' in Free). Pro removes the limit.' };
     }
     if (existing.length >= MAX) return { ok: false, error: 'Server config limit reached (' + MAX + ').' };
     const row = {
@@ -127,7 +127,7 @@ export function makeMcpdesk(config, ctx) {
   /* ---------- JSON export / import (Pro) ---------- */
 
   async function exportJson() {
-    if (!isPro()) return { ok: false, error: 'JSON export is a Pro feature \u2014 coming soon.' };
+    if (!isPro()) return { ok: false, error: 'JSON export is a Pro feature.' };
     const rows = await listServers();
     const data = {
       format: 'mcpdesk-config', version: 1, exportedAt: nowIso(),
@@ -149,7 +149,7 @@ export function makeMcpdesk(config, ctx) {
   function parseJsonSafe(s, d) { try { const v = JSON.parse(s || ''); return v && typeof v === 'object' ? v : d; } catch (e) { return d; } }
 
   async function importJson(text) {
-    if (!isPro()) return { ok: false, error: 'JSON import is a Pro feature \u2014 coming soon.' };
+    if (!isPro()) return { ok: false, error: 'JSON import is a Pro feature.' };
     let data;
     try { data = JSON.parse(String(text || '')); } catch (e) { return { ok: false, error: 'Not valid JSON.' }; }
     const arr = Array.isArray(data) ? data : (data && Array.isArray(data.servers) ? data.servers : null);
@@ -213,7 +213,7 @@ export function makeMcpdesk(config, ctx) {
     const q = (x) => el.querySelector('[data-x="' + x + '"]');
     const show = (t) => { q('status').textContent = t || ''; };
     const showData = (t) => { q('dataStatus').textContent = t || ''; };
-    if (!pro) show('Free: up to ' + FREE + ' server configs.' + (!cfg.buyoutLink ? ' Pro is coming soon.' : ' Upgrade to Pro for no limit.'));
+    if (!pro) show('Free: up to ' + FREE + ' server configs.' + (!cfg.buyoutLink ? '' : ' Upgrade to Pro for no limit.'));
 
     async function renderList() {
       const rows = await api.listServers();
